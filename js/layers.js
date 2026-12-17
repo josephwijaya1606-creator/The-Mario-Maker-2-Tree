@@ -15299,7 +15299,7 @@ addLayer("expert", {
     // Also the amount required to unlock the layer.
 
     type: "custom",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     canReset() {
         let base = new Decimal(1e28)
