@@ -159,7 +159,7 @@ function originalPointGen () {
 	if (!canGenPoints())
 		return new Decimal(0)
 
-	let gain = new Decimal(4).times(tmp["invincible_star"].effect)
+	let gain = new Decimal(100).times(tmp["invincible_star"].effect)
 	if (hasUpgrade('coin', 11)) gain = gain.times(3)
 	if (hasUpgrade('coin', 12)) gain = gain.times(upgradeEffect('coin', 12))
 	if (hasUpgrade('coin', 13)) gain = gain.times(upgradeEffect('coin', 13))
