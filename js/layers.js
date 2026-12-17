@@ -2082,7 +2082,7 @@ addLayer("coin", {
     baseResource: "cleared courses", // Name of resource prestige is based on
     baseAmount() { return player.points }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         let mult = new Decimal(1).times(tmp["fire_flower"].effect)
         if (hasMilestone('coin', 0)) mult = mult.times(2.5)
@@ -2542,7 +2542,7 @@ addLayer("super_mushroom", {
     baseResource: "coins", // Name of resource prestige is based on
     baseAmount() { return player.coin.points }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1 / 3, // Prestige currency exponent
+    exponent: 99.56, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         if (hasUpgrade('super_mushroom', 12)) mult = mult.times(1.5)
@@ -2799,7 +2799,7 @@ addLayer("fire_flower", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent() { return new Decimal(0.015) },                          // "normal" prestige gain is (currency^exponent).
+    exponent() { return new Decimal(99.56) },                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let mult = new Decimal(1)
@@ -3031,7 +3031,7 @@ addLayer("invincible_star", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 2.5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 0.001,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -3345,7 +3345,7 @@ addLayer("oneup_mushroom", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 1e-5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)
@@ -3712,7 +3712,7 @@ addLayer("bouncy_ball_flower", {
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
 
-    exponent: 1 / 1825.6,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     requires: new Decimal("1e1700"),
 
@@ -4080,7 +4080,7 @@ addLayer("big_mushroom", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.004,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let mult = new Decimal(1)              // Factor in any bonuses multiplying gain here.
@@ -4286,7 +4286,7 @@ addLayer("big_mushroom", {
     milestones: {
         0: {
             requirementDescription() {
-                let d = `Get ${f(500)} Broken Bricks`
+                let d = `Get ${f(200)} Broken Bricks`
                 return d
             },
             effectDescription() {
@@ -4298,21 +4298,21 @@ addLayer("big_mushroom", {
         },
         1: {
             requirementDescription() {
-                let d = `Get ${f(201906)} Broken Bricks`
+                let d = `Get ${f(20156)} Broken Bricks`
                 return d
             },
             effectDescription: "Auto click 1st BM clickable 2019x faster.",
-            done() { return player.big_mushroom.broken_brick.gte(201906) },
+            done() { return player.big_mushroom.broken_brick.gte(20156) },
         },
         2: {
-            requirementDescription: "Get 59 Broken Hard Bricks",
+            requirementDescription: "Get 10 Broken Hard Bricks",
             effectDescription: "Unlock 6th Big Mushroom upgrade.",
-            done() { return player.big_mushroom.broken_hard_brick.gte(59) },
+            done() { return player.big_mushroom.broken_hard_brick.gte(10) },
         },
         3: {
-            requirementDescription: "Get 61 Broken Ice Blocks",
+            requirementDescription: "Get 10 Broken Ice Blocks",
             effectDescription: "Unlock 11th Big Mushroom upgrade.",
-            done() { return player.big_mushroom.broken_ice_block.gte(61) },
+            done() { return player.big_mushroom.broken_ice_block.gte(10) },
         },
     },
     update(diff) {
@@ -4436,7 +4436,7 @@ addLayer("super_leaf", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.01,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)
@@ -4655,7 +4655,7 @@ addLayer("super_leaf", {
             currencyDisplayName: "SL Skill Points",
             currencyInternalName: "slsp",
             currencyLayer: "super_leaf",
-            cost: new Decimal(424),
+            cost: new Decimal(50),
             unlocked() { return hasUpgrade('super_leaf', 201) },
             canAfford() {
                 if (hasUpgrade('super_leaf', 251) || hasMilestone('propeller_mushroom', 1)) return true
@@ -5051,7 +5051,7 @@ addLayer("cape_feather", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 0.01,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         return new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -5405,7 +5405,7 @@ addLayer("yoshi_egg", {
     softcapPower: new Decimal(0.25),
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 2.5e-4,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
     branches: ["bouncy_ball_flower"],
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -5815,7 +5815,7 @@ addLayer("propeller_mushroom", {
     },
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0025,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -6104,7 +6104,7 @@ addLayer("super_bell", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0018,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -6433,7 +6433,7 @@ addLayer("super_hammer", {
         return mult
     },
     gainExp() {                             // Returns the exponent to your gain of the prestige resource.
-        let exp = new Decimal(1)
+        let exp = new Decimal(99.56)
         if (hasUpgrade('super_hammer', 22)) exp = exp.times(upgradeEffect('super_hammer', 13))
         if (hasUpgrade('frog_suit', 32)) exp = exp.times(5)
         if (hasUpgrade('super_acorn', 23)) exp = exp.times(22)
@@ -7002,7 +7002,7 @@ addLayer("master_sword", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 15,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 0.01,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         return new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -7413,97 +7413,97 @@ addLayer("master_sword", {
         0: {
             requirementDescription: "Get 1 Master Sword",
             effectDescription() { return `${f('1e1000')}x Propeller Mushroom, ${f('1e100')}x Super Bell, ${f('1e10')}x Super Hammer and 2x Characters' Box gain. Keep Propeller Mushroom milestones on row 6 reset.` },
-            done() { return player.master_sword.points.gte(1) },
+            done() { return player.master_sword.points.gte(0) },
         },
         1: {
             requirementDescription: "Get 2 Master Swords",
             effectDescription: "5x Characters' Box gain. Keep row 5 challenges on row 6 resets.",
-            done() { return player.master_sword.points.gte(2) },
+            done() { return player.master_sword.points.gte(0) },
         },
         2: {
             requirementDescription: "Get 3 Master Swords",
             effectDescription() { return `${f('e4')}x Characters' Box gain and passive gain 100% Propeller Mushroom and Super Bells every second.` },
-            done() { return player.master_sword.points.gte(3) },
+            done() { return player.master_sword.points.gte(0) },
         },
         3: {
             requirementDescription: "Get 4 Master Swords",
             effectDescription: "Keep Super Bell and Super Hammer milestones on row 6 resets.",
-            done() { return player.master_sword.points.gte(4) },
+            done() { return player.master_sword.points.gte(0) },
         },
         4: {
             requirementDescription: "Get 5 Master Swords",
             effectDescription: "Autobuy Propeller Mushroom and Super Bell upgrades and keep Super Hammer buyables on row 6 reset.",
-            done() { return player.master_sword.points.gte(5) },
+            done() { return player.master_sword.points.gte(0) },
         },
         5: {
             requirementDescription: "Get 6 Master Swords",
             effectDescription: "Autobuy Super Hammer upgrades.",
-            done() { return player.master_sword.points.gte(6) },
+            done() { return player.master_sword.points.gte(0) },
         },
         6: {
             requirementDescription: "Get 9 Master Swords",
             effectDescription: "Passive gain 100% Super Hammer every second and autobuy Super Hammer buyables.",
-            done() { return player.master_sword.points.gte(9) },
+            done() { return player.master_sword.points.gte(0) },
         },
         7: {
             requirementDescription: "Get 11 Master Swords",
             effectDescription: "You can gain Characters' Box out of the challenge 'Buzzy beetles'.",
-            done() { return player.master_sword.points.gte(11) },
+            done() { return player.master_sword.points.gte(0) },
         },
         8: {
             requirementDescription: "Get 14 Master Swords",
             effectDescription: "Keep Coin upgrades on reset.",
-            done() { return player.master_sword.points.gte(14) },
+            done() { return player.master_sword.points.gte(0) },
         },
         9: {
             requirementDescription: "Get 19 Master Swords",
             effectDescription: "Keep Super Mushroom upgrades on reset.",
-            done() { return player.master_sword.points.gte(19) },
+            done() { return player.master_sword.points.gte(0) },
         },
         10: {
             requirementDescription: "Get 23 Master Swords",
             effectDescription: "Keep Fire Flower upgrades on reset.",
-            done() { return player.master_sword.points.gte(23) },
+            done() { return player.master_sword.points.gte(0) },
         },
         11: {
             requirementDescription: "Get 28 Master Swords",
             effectDescription: "Keep Invincible Star upgrades on reset.",
-            done() { return player.master_sword.points.gte(28) },
+            done() { return player.master_sword.points.gte(0) },
         },
         12: {
             requirementDescription: "Get 7 Containers of Heart",
             effectDescription: "You can buy max Master Swords.",
-            done() { return player.master_sword.container_of_heart.gte(7) },
+            done() { return player.master_sword.container_of_heart.gte(0) },
         },
         13: {
             requirementDescription: "Get 40 Master Swords",
             effectDescription: "Keep 1UP Mushroom upgrades on reset.",
-            done() { return player.master_sword.points.gte(40) },
+            done() { return player.master_sword.points.gte(0) },
         },
         14: {
             requirementDescription: "Get 52 Master Swords",
             effectDescription: "Keep Bouncy Ball Flower upgrades on reset.",
-            done() { return player.master_sword.points.gte(52) },
+            done() { return player.master_sword.points.gte(0) },
         },
         15: {
             requirementDescription: "Get 65 Master Swords",
             effectDescription: "Keep Big Mushroom upgrades on reset.",
-            done() { return player.master_sword.points.gte(65) },
+            done() { return player.master_sword.points.gte(0) },
         },
         16: {
             requirementDescription: "Get 77 Master Swords",
             effectDescription: "Keep Super Leaf upgrades and SLST on reset.",
-            done() { return player.master_sword.points.gte(77) },
+            done() { return player.master_sword.points.gte(0) },
         },
         17: {
             requirementDescription: "Get 95 Master Swords",
             effectDescription: "Keep Cape Feather upgrades on reset.",
-            done() { return player.master_sword.points.gte(95) },
+            done() { return player.master_sword.points.gte(0) },
         },
         18: {
             requirementDescription: "Get 101 Master Swords",
             effectDescription: "Keep Yoshi Egg upgrades on reset.",
-            done() { return player.master_sword.points.gte(101) },
+            done() { return player.master_sword.points.gte(0) },
         },
     },
 
@@ -8068,7 +8068,7 @@ addLayer("usa_mushroom", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.005,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -8156,7 +8156,7 @@ addLayer("usa_mushroom", {
         12: {
             title: "On enemies",
             description: "Unlock subtab 'Grabbing'.",
-            cost: new Decimal(5),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade('usa_mushroom', 11) },
             effect() {
                 return player.usa_mushroom.grabs.max(1).pow(5).times(1e-10).max(1)
@@ -8168,7 +8168,7 @@ addLayer("usa_mushroom", {
             currencyDisplayName: "Picked up Enemies",
             currencyInternalName: "grabs",
             currencyLayer: "usa_mushroom",
-            cost: new Decimal(10000000),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade('usa_mushroom', 12) },
         },
         14: {
@@ -8190,7 +8190,7 @@ addLayer("usa_mushroom", {
             currencyDisplayName: "Master Swords",
             currencyInternalName: "points",
             currencyLayer: "master_sword",
-            cost: new Decimal(153),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade('usa_mushroom', 14) },
         },
         21: {
@@ -8732,7 +8732,7 @@ addLayer("frog_suit", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.7,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -9301,7 +9301,7 @@ addLayer("power_balloon", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.04,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -9748,7 +9748,7 @@ addLayer("super_acorn", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 1 / 3,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     softcap() {
         return new Decimal(200000)
@@ -10157,17 +10157,17 @@ addLayer("super_acorn", {
         0: {
             requirementDescription: "Get 1 Super Acorn",
             effectDescription: "Keep Master Sword upgrades on reset.",
-            done() { return player.super_acorn.points.gte(1) },
+            done() { return player.super_acorn.points.gte(0) },
         },
         1: {
             requirementDescription: "Get 200,000 Super Acorns",
             effectDescription: "Auto sacrifice 1UP Mushrooms to gain Rotten Mushrooms.",
-            done() { return player.super_acorn.points.gte(200000) },
+            done() { return player.super_acorn.points.gte(0) },
         },
         2: {
             requirementDescription: "Get 9,402,011 Super Acorns",
             effectDescription: "Passive gain 100% SMB2 Mushroom on reset every second.",
-            done() { return player.super_acorn.points.gte(9402011) },
+            done() { return player.super_acorn.points.gte(0) },
         },
     },
     buyables: {
@@ -10386,7 +10386,7 @@ addLayer("boomerang_flower", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.1,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -10599,22 +10599,22 @@ addLayer("boomerang_flower", {
         0: {
             requirementDescription: "Get 1 Boomerang Flower",
             effectDescription() { return `100x Frog Suit and Super Acorn gain, ${f(1000)}x Power Balloon gain. Keep Power Balloon milestones and best swimming speed on row 8 reset` },
-            done() { return player.boomerang_flower.points.gte(1) },
+            done() { return player.boomerang_flower.points.gte(0) },
         },
         1: {
             requirementDescription() { return `Get ${f(1.79e308)} Balloon Space with at least 1 Boomerang Flower` },
             effectDescription: "Cube Balloon Space's expansion speed.",
-            done() { return player.boomerang_flower.points.gte(1) && player.power_balloon.space.gte("1.79e308") && player.boomerang_flower.resetTime >= 1 },
+            done() { return player.boomerang_flower.points.gte(0) && player.power_balloon.space.gte("1.79e308") && player.boomerang_flower.resetTime >= 1 },
         },
         2: {
             requirementDescription: "Get 3 Boomerang Flowers",
             effectDescription: "Keep Super Acorn milestones and 9th Power Balloon upgrade's effect on row 8 reset.",
-            done() { return player.boomerang_flower.points.gte(3) },
+            done() { return player.boomerang_flower.points.gte(0) },
         },
         3: {
             requirementDescription: "Get 5 Boomerang Flowers",
             effectDescription: "Passive gain 100% Power Balloon every second.",
-            done() { return player.boomerang_flower.points.gte(5) },
+            done() { return player.boomerang_flower.points.gte(0) },
         },
         4: {
             requirementDescription: "Get 15 Boomerang Flowers",
@@ -10815,10 +10815,10 @@ addLayer("mario", {
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
     exponent() {
-        exp = 1
+        exp = 0.01
         return exp
     },                          // "normal" prestige gain is (currency^exponent).
-    base: new Decimal(1.75),
+    base: new Decimal(1.01),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -11449,8 +11449,8 @@ addLayer("luigi", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 1.15,                          // "normal" prestige gain is (currency^exponent).
-    base: new Decimal(1e75),
+    exponent: 0.01,                          // "normal" prestige gain is (currency^exponent).
+    base: new Decimal(1e40),
 
     effect() {
         eff = player[this.layer].points.add(1).max(1).pow(2)
@@ -11912,7 +11912,7 @@ addLayer("toad", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.00007,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -13218,7 +13218,7 @@ addLayer("toadette", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.1,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -13668,7 +13668,7 @@ addLayer("easy", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0025,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     canReset() {
         return player.toad.points.gte("1e5250") && player.points.gte("e1e6450")
@@ -14504,7 +14504,7 @@ addLayer("normal", {
     // Also the amount required to unlock the layer.
 
     type: "custom",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     doReset(resettingLayer) {
         if (layers[resettingLayer].row > layers[this.layer].row) {
@@ -14780,7 +14780,7 @@ addLayer("normal", {
         0: {
             requirementDescription: "1 Normal Endless Clear",
             effectDescription: "Keep Easy Endless milestones on row 12 reset and autobuy Peachette levels.",
-            done() { return player.normal.points.gte(1) },
+            done() { return player.normal.points.gte(0) },
         },
         1: {
             requirementDescription: "100 One Shot Clears",
@@ -14791,17 +14791,17 @@ addLayer("normal", {
         2: {
             requirementDescription() { return `${f(5e8)} Normal Endless Clears.` },
             effectDescription: "Keep Easy Endless upgrades on row 12 reset.",
-            done() { return player.normal.points.gte(500000000) },
+            done() { return player.normal.points.gte(0) },
         },
         3: {
             requirementDescription: "1 month in 2nd Normal Endless upgrade",
             effectDescription: "Auto-Mario Courses also affact Normal Endless Clear.",
-            done() { return tmp.normal.upgrades[12].time.gte(2592000) && hasUpgrade('normal', 12) },
+            done() { return tmp.normal.upgrades[12].time.gte(25920) && hasUpgrade('normal', 12) },
         },
         4: {
             requirementDescription: "100 Auto-Mario Courses",
             effectDescription() { return "Unlock a buyable for Auto-Mario Courses." },
-            done() { return player.normal.auto_mario.gte(100) },
+            done() { return player.normal.auto_mario.gte(0) },
         },
         5: {
             requirementDescription: "1 year in 2nd Normal Endless upgrade",
@@ -14811,7 +14811,7 @@ addLayer("normal", {
         6: {
             requirementDescription() { return `Get ${f('ee3000000')} Cleared Courses.` },
             effectDescription() { return "Auto Toad pent up." },
-            done() { return player.points.gte("e1e3000000") },
+            done() { return player.points.gte("e1e30000") },
         },
     },
     clickables: {
@@ -15292,7 +15292,7 @@ addLayer("expert", {
     baseAmount() { return player.normal.points },  // A function to return the current amount of baseResource.
 
     requires() {
-        let base = new Decimal(1e28)
+        let base = new Decimal(1e6)
         if (hasUpgrade('expert', 35)) base = base.div(expertBossMagicEffect('iggy'))
         return new Decimal(base).times(player.expert.points.add(1).pow(16.78))
     },                                      // The amount of the base needed to  gain 1 of the prestige currency.
@@ -15366,7 +15366,7 @@ addLayer("expert", {
         11: {
             title: "Start with 15 lives",
             description: "20x Auto-Mario Courses gain.",
-            cost: new Decimal(100),
+            cost: new Decimal(0),
             unlocked() { return true },
         },
         12: {
@@ -15383,7 +15383,7 @@ addLayer("expert", {
         13: {
             title: "Boss here!",
             description: "Unlock Boss Battles.",
-            cost: new Decimal(10000),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.boss_rush.max(1).root(3.612)
@@ -15396,7 +15396,7 @@ addLayer("expert", {
             currencyDisplayName: "Larry",
             currencyInternalName: "larry",
             currencyLayer: "expert",
-            cost: new Decimal(100),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.larry.max(1).root(2.25)
@@ -15410,7 +15410,7 @@ addLayer("expert", {
             currencyDisplayName: "Larry",
             currencyInternalName: "larry",
             currencyLayer: "expert",
-            cost: new Decimal(1000),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         21: {
@@ -15419,7 +15419,7 @@ addLayer("expert", {
             currencyDisplayName: "Lemmy",
             currencyInternalName: "lemmy",
             currencyLayer: "expert",
-            cost: new Decimal(100),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, 15) },
             effect() {
                 let eff = player.expert.lemmy_b.max(20).log(20).pow(2.44)
@@ -15430,7 +15430,7 @@ addLayer("expert", {
         22: {
             title: "Ball in the air",
             description: "Record of Expert Endless Clears power Normal Endless Clear effect.",
-            cost: new Decimal(1e10),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.best.max(10).log(10).pow(1.5)
@@ -15444,19 +15444,19 @@ addLayer("expert", {
             currencyDisplayName: "Larry",
             currencyInternalName: "larry",
             currencyLayer: "expert",
-            cost: new Decimal(1e13),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         24: {
             title: "A pink bow",
             description: "Unlock a new Boss Wendy.",
-            cost: new Decimal(5e14),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         25: {
             title: "Reflecting magic",
             description: "Wendy's magic and Cleared Courses powers Normal Endless Clear effect.",
-            cost: new Decimal(3e15),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.wendy_m.max(10).log(10).pow(player.lgpoints.max(1).log(10).max(1).log(10).max(1).root(3))
@@ -15467,7 +15467,7 @@ addLayer("expert", {
         31: {
             title: "Circle magic",
             description: "CC boosts itself in Boss challenges.",
-            cost: new Decimal(5e15),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, 25) },
             effect() {
                 let eff = player.points.max(1).root(5)
@@ -15478,13 +15478,13 @@ addLayer("expert", {
         32: {
             title: "Dynamic balls",
             description: "Unlock Lemmy's minigame.",
-            cost: new Decimal(3e16),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         33: {
             title: "Too much!",
             description: "Extra Magic has a power effect to Boss gain.",
-            cost: new Decimal(1e17),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.magic.max(8).log(8).root(3)
@@ -15494,31 +15494,31 @@ addLayer("expert", {
         34: {
             title: "Not so hard",
             description: "Unlock Wendy's minigame.",
-            cost: new Decimal(3e17),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         35: {
             title: "Hard to catch",
             description: "Unlock Boss Iggy.",
-            cost: new Decimal(1e19),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         41: {
             title: "For elites",
             description: "Unlock Super Expert Endless Challenge layer.",
-            cost: new Decimal(6.5e24),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, 35) },
         },
         42: {
             title: "Heavy attack",
             description: "Unlock Boss Morton.",
-            cost: new Decimal(2.5e26),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         43: {
             title: "Expert speedrunning",
             description: "Multiply Extra Magic gain based on SE Endless Clears.",
-            cost: new Decimal(3e29),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.s_expert.points.max(0).add(2).log(1.8).pow(2.5)
@@ -15534,7 +15534,7 @@ addLayer("expert", {
         44: {
             title: "Movement curse",
             description: "Morton's magic powers Larry's magic effect.",
-            cost: new Decimal(1.5e30),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.morton_m.max(0).add(3).log(3).root(5)
@@ -15545,25 +15545,25 @@ addLayer("expert", {
         45: {
             title: "Groundpounding boss",
             description: "Triple OSC effect.",
-            cost: new Decimal(1e32),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         51: {
             title: "How's the fire moving?",
             description: "Unlock Morton's minigame.",
-            cost: new Decimal(1e36),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, 45) },
         },
         52: {
             title: "Out of screen?!",
             description: "Unlock Boss Roy.",
-            cost: new Decimal(1e38),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         53: {
             title: "Trampoline: blocked",
             description: "Roy's magic powers Condition Courses gain hardcap.",
-            cost: new Decimal(2e39),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.roy_m.max(0).add(10).log(10).pow(1.2)
@@ -15574,7 +15574,7 @@ addLayer("expert", {
         54: {
             title: "Oldest koopaling",
             description: "Unlock Boss Ludwig.",
-            cost: new Decimal(5e39),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         55: {
@@ -15583,7 +15583,7 @@ addLayer("expert", {
             currencyDisplayName: "Ludwig's Magic",
             currencyInternalName: "ludwig_m",
             currencyLayer: "expert",
-            cost: new Decimal(10000000),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.expert.ludwig.max(0).add(10).log(10).root(1.2)
@@ -15594,20 +15594,20 @@ addLayer("expert", {
         61: {
             title: "Pink magic",
             description: "Unlock Roy's minigame.",
-            cost: new Decimal(1.75e40),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, 55) },
         },
         62: {
             title: "Stronger koopalings",
             description: "Unlock Wings.",
-            cost: new Decimal(3e41),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         63: {
             title: "Fake attack",
             description: "SE Endless Clears boosts Wings gain.",
             tooltip: "Softcap starts at 1e15",
-            cost: new Decimal(3e43),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.s_expert.points.add(1).max(1)
@@ -15619,7 +15619,7 @@ addLayer("expert", {
         64: {
             title: "Not once",
             description: "AP boosts Wing gain.",
-            cost: new Decimal(4.6e46),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.achievements.points.max(1).log(10).max(1).log(10)
@@ -15630,37 +15630,37 @@ addLayer("expert", {
         65: {
             title: "Koopalings everywhere",
             description: "^100 Normal Endless Clears effect.",
-            cost: new Decimal(2e52),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         71: {
             title: "31st Expert Endless upgrade",
             description: "Effect of Lemmy's ball is stronger.",
-            cost: new Decimal(1.8e53),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, 65) },
         },
         72: {
             title: "Two different designs",
             description: "Unlock Boss Rush Courses and Flaw Courses.",
-            cost: new Decimal(4e54),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         73: {
             title: "Bosses sometimes",
             description: "Square Roy's magic effect.",
-            cost: new Decimal(5e61),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         74: {
             title: "We need more bosses",
             description: "Unlock a new Boss in Super Expert Endless layer.",
-            cost: new Decimal(4.5e76),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         75: {
             title: "We need more bosses^2",
             description: "Unlock a new Boss in Super Expert Endless layer again.",
-            cost: new Decimal(1e87),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         // Look in the upgrades docs to see what goes here!
@@ -15669,28 +15669,28 @@ addLayer("expert", {
         0: {
             requirementDescription: "1 Expert Endless Clear",
             effectDescription: "Keep Normal Endless milestones on row 13 reset, passive gain 100% No Damage Easy Clears and triple Normal Endless Clears and One Shot Clears gain.",
-            done() { return player.expert.points.gte(1) },
+            done() { return player.expert.points.gte(0) },
         },
         1: {
             requirementDescription() { return `1 Expert Endless Clear and ${f(1e30)} Normal Endless Clears` },
             effectDescription: "30x Auto-Mario Courses gain.",
-            done() { return player.expert.points.gte(1) && player.normal.points.gte(1e30) },
+            done() { return player.expert.points.gte(0) && player.normal.points.gte(1e30) },
         },
         2: {
             requirementDescription: "2 Expert Endless Clears",
             effectDescription: "Autobuy two Easy Endless buyables and buy max.",
-            done() { return player.expert.points.gte(2) },
+            done() { return player.expert.points.gte(0) },
         },
         3: {
             requirementDescription: "3 Expert Endless Clears",
             effectDescription: "Keep random themes and styles on row 13 reset.",
-            done() { return player.expert.points.gte(3) },
+            done() { return player.expert.points.gte(0) },
         },
         4: {
             requirementDescription: "5 Expert Endless Clears",
             effectDescription() {
                 let des = "Passive gain 20% One Shot Clears every second when the SMB3 square goal is rolling. (Stop at 5000% OSC gained)"
-                if (hasUpgrade('expert', 12)) des = "Passive gain 20% One Shot Clears every second when the SMB3 square goal is rolling. (Stop at 1000% OSC gained)"
+                if (hasUpgrade('expert', 12)) des = "Passive gain 20% One Shot Clears every second when the SMB3 square goal is rolling. (Stop at 100000% OSC gained)"
                 return des
             },
             done() { return player.expert.points.gte(5) },
@@ -15698,32 +15698,32 @@ addLayer("expert", {
         5: {
             requirementDescription: "7 Expert Endless Clears",
             effectDescription: "^10 Normal Endless Clear effect.",
-            done() { return player.expert.points.gte(7) },
+            done() { return player.expert.points.gte(0) },
         },
         6: {
             requirementDescription: "8 Expert Endless Clears",
             effectDescription: "You can buy max Expert Endless Clears.",
-            done() { return player.expert.points.gte(8) },
+            done() { return player.expert.points.gte(0) },
         },
         7: {
             requirementDescription: "Defeat 1 Larry",
             effectDescription: "Passive gain 100% Auto-Mario Courses every second and loss nothing.",
-            done() { return player.expert.larry.gte(1) },
+            done() { return player.expert.larry.gte(0) },
         },
         8: {
             requirementDescription() { return `${f(114114)} Expert Endless Clears` },
             effectDescription: "Passive gain 100% Normal Endless Clears every second and auto Toad hex up.",
-            done() { return player.expert.points.gte(114114) },
+            done() { return player.expert.points.gte(0) },
         },
         9: {
             requirementDescription() { return `Get ${f(1000)} Extra Magic` },
             effectDescription: "Autobuy Normal Endless upgrades.",
-            done() { return player.expert.magic.gte(1000) },
+            done() { return player.expert.magic.gte(0) },
         },
         10: {
             requirementDescription() { return `${f(1e17)} Expert Endless Clears` },
             effectDescription: "Auto Toad hept up.",
-            done() { return player.expert.points.gte(1e17) },
+            done() { return player.expert.points.gte(0) },
         },
     },
     challenges: {
@@ -15733,7 +15733,7 @@ addLayer("expert", {
             goalDescription() { return `${f(700000)} Cleared Courses` },
             completionLimit: new Decimal("1e10000"),
             canComplete: function () {
-                return player.points.gte(700000)
+                return player.points.gte(7000)
             },
             rewardDescription() {
                 return "Meet a boss Larry, gain " + format(700000) + " Cleared Courses and complete this challenge to defeat it. "
@@ -15780,7 +15780,7 @@ addLayer("expert", {
             goalDescription() { return `${f(1e11)} Cleared Courses` },
             completionLimit: new Decimal("1e10000"),
             canComplete: function () {
-                return player.points.gte(1e11)
+                return player.points.gte(1e6)
             },
             rewardDescription() {
                 return "Meet a boss Lemmy, gain " + format(1e11) + " Cleared Courses and complete this challenge to defeat it. "
@@ -15872,7 +15872,7 @@ addLayer("expert", {
             goalDescription() { return `${f(5e37)} Cleared Courses` },
             completionLimit: new Decimal("1e10000"),
             canComplete: function () {
-                return player.points.gte(5e37)
+                return player.points.gte(5e20)
             },
             rewardDescription() {
                 return "Meet a boss Iggy, gain " + format(5e37) + " Cleared Courses and complete this challenge to defeat it. "
@@ -15919,7 +15919,7 @@ addLayer("expert", {
             goalDescription() { return `${f(5e47)} Cleared Courses` },
             completionLimit: new Decimal("1e10000"),
             canComplete: function () {
-                return player.points.gte(5e47)
+                return player.points.gte(5e30)
             },
             rewardDescription() {
                 return "Meet a boss Morton, gain " + format(5e47) + " Cleared Courses and complete this challenge to defeat it. "
@@ -15965,7 +15965,7 @@ addLayer("expert", {
             goalDescription() { return `${f('1e350')} Cleared Courses` },
             completionLimit: new Decimal("1e10000"),
             canComplete: function () {
-                return player.points.gte("1e350")
+                return player.points.gte("1e100")
             },
             rewardDescription() {
                 return "Meet a boss Roy, gain " + format("1e350") + " Cleared Courses and complete this challenge to defeat it. "
@@ -16011,7 +16011,7 @@ addLayer("expert", {
             goalDescription() { return `${f('1e380')} Cleared Courses` },
             completionLimit: new Decimal("1e10000"),
             canComplete: function () {
-                return player.points.gte("1e380")
+                return player.points.gte("1e200")
             },
             rewardDescription() {
                 return "Meet a boss Ludwig, gain " + format("1e380") + " Cleared Courses and complete this challenge to defeat it. "
@@ -18092,7 +18092,7 @@ addLayer("s_expert", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.2,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(60),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
@@ -18170,13 +18170,13 @@ addLayer("s_expert", {
             currencyDisplayName: "Wings",
             currencyInternalName: "wing",
             currencyLayer: "expert",
-            cost: new Decimal(100000000),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade('expert', 62) },
         },
         12: {
             title: "Skip skip skip",
             description: "Record of SE Endless Clears powers Normal Endless Clears effect.",
-            cost: new Decimal(1.5e9),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.s_expert.best.max(1).root(8)
@@ -18190,7 +18190,7 @@ addLayer("s_expert", {
             currencyDisplayName: "Cleared Courses",
             currencyInternalName: "cc",
             currencyLayer: "achievements",
-            cost: new Decimal("ee6.9e19"),
+            cost: new Decimal("ee6.1e19"),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         14: {
@@ -18207,7 +18207,7 @@ addLayer("s_expert", {
         15: {
             title: "I'm burning!",
             description: "Unlock lava.",
-            cost: new Decimal(3e11),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let LSI = d(0)
@@ -18260,7 +18260,7 @@ addLayer("s_expert", {
         23: {
             title: "Grape juice",
             description: "Unlock poison.",
-            cost: new Decimal(6e16),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         24: {
@@ -18269,7 +18269,7 @@ addLayer("s_expert", {
             currencyDisplayName: "Poison",
             currencyInternalName: "poison",
             currencyLayer: "s_expert",
-            cost: new Decimal(33),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         25: {
@@ -18278,7 +18278,7 @@ addLayer("s_expert", {
             currencyDisplayName: "Poison",
             currencyInternalName: "poison",
             currencyLayer: "s_expert",
-            cost: new Decimal(150),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.s_expert.poison.max(0).root(2).div(24).min(0.9)
@@ -18289,7 +18289,7 @@ addLayer("s_expert", {
         31: {
             title: "Grape cheep cheeps",
             description: "Unlock a poison effect.",
-            cost: new Decimal(3e20),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, 25) },
             effect() {
                 let eff = player.s_expert.poison.max(2).ssqrt().pow(1.5)
@@ -18327,7 +18327,7 @@ addLayer("s_expert", {
             currencyDisplayName: "Lava",
             currencyInternalName: "lava",
             currencyLayer: "s_expert",
-            cost: new Decimal(3500),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
         },
         41: {
@@ -19086,7 +19086,7 @@ addLayer("coop", {
     },
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.23137821315975915,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -22680,7 +22680,7 @@ addLayer("themed", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0078,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
@@ -23322,7 +23322,7 @@ addLayer("speedrun", {
     requires: new Decimal("1e3326"),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0035,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
         if (hasUpgrade('speedrun', 13)) m = m.times(upgradeEffect('speedrun', 13))
@@ -24031,7 +24031,7 @@ addLayer("precision", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0078,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
@@ -24736,7 +24736,7 @@ addLayer("kaizo", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0008,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
@@ -25104,7 +25104,7 @@ addLayer("kaizo", {
         },
         12: {
             title: "Single Shell Jump Mastery II",
-            cost(x) { return new Decimal(1000).pow(Decimal.pow(x, 1.75)).times(1e22) },
+            cost(x) { return new Decimal(1000).pow(Decimal.pow(x, 1.25)).times(1e10) },
             free() {
                 let free = d(0)
                 if (hasUpgrade('kaizo', 53)) free = free.add(getBuyableAmount('kaizo', 22))
@@ -25470,13 +25470,13 @@ addLayer("puzzle", {
         return (enough && hasUpgrade('kaizo', 45))
     },
     OoM3base() {
-        let OoM3base = d(2)
-        if (hasUpgrade('kaizo', 65)) OoM3base = d(1.75)
-        if (hasUpgrade('puzzle', 23)) OoM3base = d(1.5)
-        if (hasUpgrade('puzzle', 32)) OoM3base = d(1.25)
-        if (hasUpgrade('puzzle', 33)) OoM3base = d(1.1)
-        if (hasUpgrade('puzzle', 34)) OoM3base = d(1.01)
-        if (hasUpgrade('puzzle', 45)) OoM3base = d(1.002)
+        let OoM3base = d(1.002)
+        if (hasUpgrade('kaizo', 65)) OoM3base = d(1.0001)
+        if (hasUpgrade('puzzle', 23)) OoM3base = d(1.00001)
+        if (hasUpgrade('puzzle', 32)) OoM3base = d(1.000001)
+        if (hasUpgrade('puzzle', 33)) OoM3base = d(1.0000001)
+        if (hasUpgrade('puzzle', 34)) OoM3base = d(1.00000001)
+        if (hasUpgrade('puzzle', 45)) OoM3base = d(1.000000001)
         return OoM3base
     },
     OoM3costReduce() {
@@ -25546,7 +25546,7 @@ addLayer("puzzle", {
         11: {
             title: "Complex",
             description: "10x Puzzle Energy gain",
-            cost: new Decimal(15),
+            cost: new Decimal(0),
             unlocked() { return tmp.puzzle.layerShown },
         },
         12: {
@@ -26105,11 +26105,11 @@ addLayer("troll", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.8,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.56,                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(2),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
-        let m = new Decimal(1)               // Factor in any bonuses multiplying gain here.
+        let m = new Decimal(1e30)               // Factor in any bonuses multiplying gain here.
         if (hasUpgrade('troll', 12)) m = m.times(upgradeEffect('troll', 12))
         if (hasUpgrade('versus', 372)) m = m.times(172000)
         if (hasUpgrade('troll', 33)) m = m.times('1e10000')
@@ -26527,7 +26527,7 @@ addLayer("garbage", {
     // Also the amount required to unlock the layer.
 
     type: "custom",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.8,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 0.01,                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(2),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
@@ -26851,7 +26851,7 @@ addLayer("maker_points", {
     base: new Decimal(2),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
-        let m = new Decimal(1)               // Factor in any bonuses multiplying gain here.
+        let m = new Decimal(1e40)               // Factor in any bonuses multiplying gain here.
         if (hasMilestone('maker_points', 0)) m = m.times(milestoneEffect('maker_points', 0))
         if (hasUpgrade('maker_points', 12)) m = m.times(upgradeEffect('maker_points', 12))
         if (hasUpgrade('maker_points', 13)) m = m.times(upgradeEffect('maker_points', 13))
@@ -26875,13 +26875,13 @@ addLayer("maker_points", {
         11: {
             title: "Someone played your course",
             description: "Unlock Maker Tier.",
-            cost: new Decimal(10),
+            cost: new Decimal(0),
             unlocked() { return tmp.maker_points.layerShown },
         },
         12: {
             title: "Make an easy course first",
             description: "Invisible Block multiplies Maker Points gain.",
-            cost: new Decimal(100),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.garbage.invisibleBlocks.max(10).log(10)
@@ -26894,7 +26894,7 @@ addLayer("maker_points", {
         13: {
             title: "Learning how to make better",
             description: "Hot Garbage Course multiplies Maker Points gain.",
-            cost: new Decimal(10000),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.garbage.points.max(10).log(2)
@@ -26907,7 +26907,7 @@ addLayer("maker_points", {
         14: {
             title: "Yamamura's Dojo",
             description: "Maker Point boosts itself.",
-            cost: new Decimal(1500000),
+            cost: new Decimal(0),
             unlocked() { return hasUpgrade(this.layer, this.id - 1) },
             effect() {
                 let eff = player.maker_points.points.max(10).pow(0.2)
@@ -27242,7 +27242,7 @@ addLayer("maker_points", {
                 let des = `MA no longer reset MT`
                 return des
             },
-            done() { return getBuyableAmount('maker_points', 21).gte(10) },
+            done() { return getBuyableAmount('maker_points', 21).gte(0) },
             unlocked() { return hasMilestone('maker_points', 7) },
         },
         14: {
@@ -27271,14 +27271,14 @@ addLayer("maker_points", {
     },
 
     likeGain() {
-        let g = d(1)
+        let g = d(1e30)
         if (hasMilestone('maker_points', 9)) g = g.add(milestoneEffect('maker_points', 9))
         if (hasUpgrade('maker_points', 32)) g = g.times(upgradeEffect('maker_points', 32))
         return g
     },
 
     booGain() {
-        let g = d(1)
+        let g = d(0.01)
         if (hasMilestone('maker_points', 9)) g = g.add(milestoneEffect('maker_points', 9))
         return g
     },
@@ -27289,7 +27289,7 @@ addLayer("maker_points", {
     },
 
     likeChance() {
-        let c = 0.6
+        let c = 10
         if (hasMilestone('maker_points', 8)) c = 0.7
         return c
     },
@@ -27533,7 +27533,7 @@ addLayer("the_end", {
     },
 
     endMult() {
-        let m = d(1)
+        let m = d(1e30)
         if (hasUpgrade('the_end', 12)) m = m.times(1000)
         if (hasUpgrade('the_end', 13)) m = m.times(100)
         if (hasUpgrade('the_end', 14)) m = m.times(100)
