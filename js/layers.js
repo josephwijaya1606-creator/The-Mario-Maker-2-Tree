@@ -9612,7 +9612,7 @@ addLayer("power_balloon", {
     },
     update(diff) {
         let tick = new Decimal(0.05) //其实这个tick该叫spt的...或者说d(50)就是mspt...挖矿页那个tick = d(20)是tps //得了得了直接用diff解决一切问题 2025.5.22
-        let expBS = new Decimal(10)
+        let expBS = new Decimal(100)
         let leastBS = d(1)
         if (hasUpgrade('power_balloon', 25)) expBS = expBS.times(buyableEffect('power_balloon', 11))
         if (hasMilestone('boomerang_flower', 1)) expBS = expBS.pow(3)
