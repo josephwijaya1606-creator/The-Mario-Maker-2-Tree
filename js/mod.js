@@ -159,7 +159,7 @@ function originalPointGen () {
 	if (!canGenPoints())
 		return new Decimal(0)
 
-	let gain = new Decimal(1).times(tmp["invincible_star"].effect)
+	let gain = new Decimal(4).times(tmp["invincible_star"].effect)
 	if (hasUpgrade('coin', 11)) gain = gain.times(3)
 	if (hasUpgrade('coin', 12)) gain = gain.times(upgradeEffect('coin', 12))
 	if (hasUpgrade('coin', 13)) gain = gain.times(upgradeEffect('coin', 13))
@@ -189,9 +189,9 @@ function originalPointGen () {
 }
 
 function tetraflowPower() {
-	let power = d(0.7)
-	if (hasMilestone('troll', 6)) power = d(0.72)
-	if (hasUpgrade('versus', 371)) power = d(0.75)
+	let power = d(0.85)
+	if (hasMilestone('troll', 6)) power = d(0.90)
+	if (hasUpgrade('versus', 371)) power = d(0.95)
 	return power
 }
 
